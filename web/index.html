@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#001860">
+  <title>Farmacia María Victoria A.S.A · Catálogo y orientación</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/mascota.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand brand-logo" href="#inicio">
+        <img src="/logo-farmacia-maria-victoria.png" width="2172" height="724"
+             alt="Farmacia María Victoria A.S.A. A su servicio desde 1983. La farmacia de Alto Selva Alegre.">
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#ranking">Ranking</a>
+        <a href="#blog">Blog</a>
+      </nav>
+      <a class="button header-action" href="#chat">Abrir chat <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="hero" id="inicio">
+      <farmacia-mascota class="chat-mascot" id="mascota" state="greeting" image-src="/mascota-farmacia.webp"></farmacia-mascota>
+      <section class="panel chat" id="chat" aria-labelledby="chat-title">
+        <header class="panel-head"><span class="mark small" aria-hidden="true">+</span><div><h1 id="chat-title">Asistente de farmacia</h1><p id="chat-mode">Precios, presentaciones y stock</p></div><button id="reset" class="quiet" type="button">Nuevo chat</button></header>
+        <div class="messages" id="messages" role="log" aria-live="polite"></div>
+        <div class="chat-bottom">
+          <div class="suggestions" aria-label="Consultas sugeridas">
+            <button type="button">¿Hay Omega 3?</button>
+            <button type="button">Productos por menos de S/ 30</button>
+            <button type="button">¿Tienen gasas estériles?</button>
+            <button type="button">¿Cómo prevenir la gripe?</button>
+          </div>
+          <form id="chat-form">
+            <label class="sr-only" for="question">Mensaje</label>
+            <input id="question" name="mensaje" maxlength="500" placeholder="Escribe tu consulta…" required autocomplete="off">
+            <button class="primary" id="send" type="submit">Enviar</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <section class="shop section" id="productos" aria-labelledby="stock-title">
+      <div class="section-heading">
+        <h2 id="stock-title">Productos</h2>
+      </div>
+      <div class="inventory-tools">
+        <form id="inventory-search" class="inventory-search" role="search">
+          <label for="inventory-query">Nombre o código de producto</label>
+          <div class="inventory-search-fields">
+            <input id="inventory-query" type="search" placeholder="Ej. gasa o P0720" maxlength="150">
+            <button type="submit" class="primary">Buscar</button>
+          </div>
+        </form>
+        <div class="filters" role="group" aria-label="Búsquedas frecuentes">
+          <button type="button" data-query="" aria-pressed="true">Todos</button>
+          <button type="button" data-query="vitamina" aria-pressed="false">Vitaminas</button>
+          <button type="button" data-query="omega" aria-pressed="false">Omega</button>
+          <button type="button" data-query="gasa" aria-pressed="false">Gasas</button>
+          <button type="button" data-query="solar" aria-pressed="false">Protección solar</button>
+        </div>
+      </div>
+      <div class="inventory-results">
+        <p class="stock-status" id="stock-status" role="status" tabindex="-1"></p>
+        <button type="button" id="inventory-retry" class="quiet" hidden>Reintentar</button>
+        <button type="button" id="inventory-clear" class="quiet" hidden>Limpiar búsqueda</button>
+      </div>
+      <div id="inventory" class="product-grid" aria-busy="false"></div>
+      <nav class="inventory-pages" aria-label="Páginas del inventario" hidden>
+        <button type="button" id="inventory-prev" class="quiet" disabled>Anterior</button>
+        <span id="inventory-page"></span>
+        <button type="button" id="inventory-next" class="quiet" disabled>Siguiente</button>
+      </nav>
+    </section>
+
+    <section class="section ranking" id="ranking" aria-labelledby="ranking-title">
+      <div class="section-heading"><div><p class="eyebrow">Inventario disponible</p><h2 id="ranking-title">Ranking</h2><p>Los cinco productos con más existencias registradas.</p></div></div>
+      <ol id="ranking-list" class="ranking-list"></ol>
+      <p id="ranking-status" role="status"></p>
+    </section>
+
+    <section class="section" id="blog" aria-labelledby="blog-title">
+      <div class="section-heading"><div><p class="eyebrow">Guías de consulta</p><h2 id="blog-title">Blog</h2></div></div>
+      <div class="editorial-grid">
+        <article><h3>Entiende la ficha del producto</h3><p>Revisa la presentación, el precio por unidad de venta y el apartado de uso antes de elegir.</p><a href="#productos">Explorar el catálogo <span aria-hidden="true">↗</span></a></article>
+        <article><h3>Cómo buscar por presupuesto</h3><p>Indica un monto en el chat para ver las opciones en stock que entran en ese presupuesto.</p><a href="#chat">Abrir el asistente <span aria-hidden="true">↗</span></a></article>
+        <article><h3>Consulta la ficha técnica</h3><p>Busca el registro sanitario en el portal de DIGEMID para consultar la información oficial de un medicamento.</p><a href="https://www.digemid.minsa.gob.pe/FichasTecnicas/">Consultar en DIGEMID <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+
+    <section class="section about" id="nosotros" aria-labelledby="about-title">
+      <h2 id="about-title">Nosotros</h2>
+      <div>
+        <h3>De Farmacia María Victoria</h3>
+        <p>Hace 37 años iniciamos una gran aventura. Nacimos con el inicio de una nueva era de la medicina. Más popular. Más humana. Más saludable para la economía de las familias Arequipeñas. Desde nuestro origen en 1983, identificamos un elemento fundamental para nuestra promesa de marca: acercar a la población más necesitada los beneficios de la medicina mediante un servicio más humano, atento a la salud tanto del paciente como de la economía de las familias arequipeñas. Contar con un servicio profesional y confiable es una promesa que nos compromete a ofrecer y siempre estar atentos a las necesidades del cliente; para aliviar las dolencias del paciente con productos óptimos que pueda conseguir en nuestra red de medicamentos genéricos.</p>
+      </div>
+    </section>
+    <section class="section merchandise" id="merch" aria-labelledby="merch-title">
+      <div><h2 id="merch-title">Merch</h2><p>Por el momento, no hay artículos de la farmacia en el catálogo.</p></div>
+      <a class="button quiet" href="#productos">Ver productos</a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><a class="brand" href="#inicio"><span class="mark" aria-hidden="true">+</span> Farmacia María Victoria A.S.A</a></div>
+      <nav aria-label="Explorar"><h2>Explorar</h2><a href="#productos">Productos</a><a href="#ranking">Ranking</a><a href="#blog">Blog</a></nav>
+      <nav aria-label="Información"><h2>Información</h2><a href="#nosotros">Nosotros</a><a href="#merch">Merch</a></nav>
+      <nav aria-label="Contacto"><h2>Contacto</h2><a href="#chat">Consultar al asistente</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
